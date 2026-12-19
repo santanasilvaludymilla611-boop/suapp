@@ -1,0 +1,597 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUAP - IFPI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f6;
+    color: #252b29;
+}
+
+header {
+    background: #080a0a;
+    color: white;
+    padding: 22px;
+}
+
+.logo {
+    font-size: 38px;
+    margin-bottom: 20px;
+    font-weight: 300;
+}
+
+header input {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-bottom: 1px solid #777;
+    background: transparent;
+    color: white;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    margin-top: 15px;
+}
+
+nav button {
+    background: transparent;
+    border: none;
+    color: #ddd;
+    text-align: left;
+    padding: 13px 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+nav button:hover,
+nav button.active {
+    color: #36b9a5;
+    background: #172321;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px;
+}
+
+.top {
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+    color: #555;
+}
+
+h1 {
+    font-size: 28px;
+    margin: 25px 0 10px;
+}
+
+h2 {
+    font-size: 19px;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+p {
+    line-height: 1.6;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 6px;
+    margin: 18px 0;
+    box-shadow: 0 4px 15px #00000008;
+    border: 1px solid #e7eded;
+}
+
+.card h2 {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 13px;
+}
+
+.info {
+    background: #d9f5f7;
+    border-left: 5px solid #159fc2;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 5px;
+}
+
+.warning {
+    background: #fff1c8;
+    border-left: 5px solid #e0b52b;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.link {
+    display: inline-block;
+    background: #eceeed;
+    padding: 11px 15px;
+    border-radius: 22px;
+    margin: 5px;
+    color: #333;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+}
+
+.link:hover {
+    background: #d7e9e5;
+}
+
+select, input {
+    padding: 11px;
+    border: 1px solid #bdc9c5;
+    border-radius: 5px;
+    background: white;
+    margin: 8px 0;
+}
+
+button.primary {
+    background: #087d70;
+    color: white;
+    border: none;
+    border-radius: 22px;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    min-width: 550px;
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+}
+
+th {
+    background: #f1f4f3;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.status {
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #d9f5e1;
+    color: #216b3b;
+    font-size: 12px;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-top: 15px;
+    border: 1px solid #ddd;
+}
+
+.calendar div {
+    background: white;
+    padding: 13px 5px;
+    text-align: center;
+    border: 1px solid #eee;
+}
+
+.calendar .day {
+    background: #e8ecea;
+    font-weight: bold;
+}
+
+.calendar .event {
+    background: #d9f5f7;
+    font-weight: bold;
+}
+
+footer {
+    margin-top: 35px;
+    border-top: 1px solid #ddd;
+    padding: 20px 0;
+    color: #777;
+    font-size: 12px;
+}
+
+@media (min-width: 850px) {
+    body {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+    }
+
+    header {
+        min-height: 100vh;
+    }
+}
+
+@media (max-width: 849px) {
+    header {
+        padding: 18px;
+    }
+
+    main {
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">suap</div>
+
+    <input type="search" placeholder="Buscar menu">
+
+    <nav>
+        <button class="active" onclick="abrir('inicio',this)">⌂　Início</button>
+        <button onclick="abrir('requerimentos',this)">▣　Requerimentos</button>
+        <button onclick="abrir('boletins',this)">▤　Boletins</button>
+        <button onclick="abrir('calendario',this)">▦　Calendário</button>
+        <button onclick="abrir('reservas',this)">♨　Restaurante Institucional</button>
+    </nav>
+</header>
+
+<main>
+
+<div class="top">Início　›　SUAP IFPI</div>
+
+<!-- INÍCIO -->
+<section id="inicio" class="page active">
+
+    <h1>Bem-vindo(a) ao SUAP</h1>
+    <p>Acompanhe suas informações acadêmicas e serviços institucionais.</p>
+
+    <div class="info">
+        <strong>ⓘ Avisos</strong>
+        <p>Bem-vindo ao Sistema Unificado de Administração Pública.</p>
+    </div>
+
+    <div class="warning">
+        <strong>Minhas pendências</strong>
+        <p>1 trabalho sem entrega.</p>
+    </div>
+
+    <div class="card">
+        <h2>Ensino</h2>
+        <button class="link" onclick="abrir('boletins')">▤ Boletins</button>
+        <button class="link" onclick="abrir('requerimentos')">▣ Meus requerimentos</button>
+        <button class="link" onclick="abrir('calendario')">▦ Agenda de avaliações</button>
+    </div>
+
+    <div class="card">
+        <h2>Restaurante Institucional</h2>
+        <button class="link" onclick="abrir('reservas')">♨ Reservar refeições</button>
+        <button class="link" onclick="abrir('reservas')">Minhas reservas</button>
+    </div>
+
+    <div class="card">
+        <h2>Calendário Acadêmico</h2>
+        <p>Dezembro de 2026</p>
+        <button class="link" onclick="abrir('calendario')">Calendário completo</button>
+    </div>
+
+</section>
+
+<!-- REQUERIMENTOS -->
+<section id="requerimentos" class="page">
+
+    <h1>Meus Requerimentos</h1>
+    <p>Acompanhe suas solicitações acadêmicas.</p>
+
+    <div class="info">
+        O cadastro de alguns tipos de requerimentos é realizado na Secretaria Acadêmica.
+    </div>
+
+    <div class="warning">
+        Nenhum requerimento cadastrado até o momento.
+    </div>
+
+    <div class="card">
+        <h2>Requerimentos cadastrados</h2>
+
+        <label>Situação:</label><br>
+
+        <select id="filtroReq" onchange="filtrarReq()">
+            <option value="todos">Todas</option>
+            <option value="Em análise">Em análise</option>
+            <option value="Deferido">Deferido</option>
+            <option value="Indeferido">Indeferido</option>
+        </select>
+
+        <div class="table-wrap">
+        <table id="tabelaReq">
+            <tr>
+                <th>Descrição</th>
+                <th>Data</th>
+                <th>Situação</th>
+            </tr>
+            <tr>
+                <td>Declaração de vínculo</td>
+                <td>10/12/2026</td>
+                <td>Em análise</td>
+            </tr>
+            <tr>
+                <td>Atualização cadastral</td>
+                <td>02/12/2026</td>
+                <td>Deferido</td>
+            </tr>
+            <tr>
+                <td>Solicitação de documento</td>
+                <td>25/11/2026</td>
+                <td>Indeferido</td>
+            </tr>
+        </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- BOLETINS -->
+<section id="boletins" class="page">
+
+    <h1>Boletins</h1>
+    <p>Consulte seu desempenho acadêmico.</p>
+
+    <div class="card">
+        <h2>Filtros</h2>
+        Selecione o período:<br>
+
+        <select id="periodo">
+            <option>2026/1</option>
+            <option>2026/2</option>
+        </select>
+    </div>
+
+    <div class="card">
+        <h2>Boletim - 2026/1</h2>
+
+        <button class="primary" onclick="window.print()">Imprimir</button>
+
+        <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Diário</th>
+                <th>Disciplina</th>
+                <th>C.H.</th>
+                <th>Nota</th>
+            </tr>
+            <tr><td>72093</td><td>Algoritmos e Lógica de Programação</td><td>108</td><td>8,5</td></tr>
+            <tr><td>72082</td><td>Arte/Música</td><td>36</td><td>9,0</td></tr>
+            <tr><td>72094</td><td>Biologia I</td><td>36</td><td>8,0</td></tr>
+            <tr><td>72091</td><td>Desenvolvimento Web Front-End</td><td>72</td><td>9,5</td></tr>
+            <tr><td>72089</td><td>Educação Física I</td><td>36</td><td>8,0</td></tr>
+            <tr><td>72096</td><td>Espanhol</td><td>36</td><td>8,5</td></tr>
+            <tr><td>72100</td><td>Matemática II</td><td>72</td><td>7,5</td></tr>
+        </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- CALENDÁRIO -->
+<section id="calendario" class="page">
+
+    <h1>Calendário de Eventos</h1>
+    <p>Consulte os eventos e datas acadêmicas.</p>
+
+    <div class="card">
+        <h2>Calendário Acadêmico</h2>
+        <h3 id="mes">Dezembro 2026</h3>
+
+        <div class="calendar" id="cal"></div>
+
+        <div class="info">
+            Datas destacadas representam eventos acadêmicos demonstrativos.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Próximos eventos</h2>
+        <p><strong>19/12</strong> - Encerramento das atividades.</p>
+        <p><strong>22/12</strong> - Início do recesso acadêmico.</p>
+        <p><strong>05/01</strong> - Retorno das atividades.</p>
+    </div>
+
+</section>
+
+<!-- RESERVAS -->
+<section id="reservas" class="page">
+
+    <h1>Minhas Reservas</h1>
+    <p>Consulte suas reservas de refeições.</p>
+
+    <div class="card">
+        <h2>Filtros</h2>
+
+        <label>Situação:</label><br>
+        <select id="situacao">
+            <option value="Todas">Todas</option>
+            <option value="Reservada">Reservada</option>
+            <option value="Utilizada">Utilizada</option>
+            <option value="Cancelada">Cancelada</option>
+        </select>
+
+        <br>
+        <label>Data início da reserva:</label><br>
+        <input type="date" id="dataInicio">
+
+        <br>
+        <label>Data fim da reserva:</label><br>
+        <input type="date" id="dataFim">
+
+        <br>
+        <button class="primary" onclick="filtrarReservas()">Enviar</button>
+    </div>
+
+    <div class="warning">
+        <strong>ⓘ Atenção:</strong>
+        Só é possível cancelar sua reserva dentro do prazo permitido.
+    </div>
+
+    <div class="card">
+        <h2>Reservas cadastradas</h2>
+
+        <div class="table-wrap">
+        <table id="tabelaReservas">
+            <tr>
+                <th>Campus</th>
+                <th>Refeição</th>
+                <th>Data</th>
+                <th>Início</th>
+                <th>Fim</th>
+                <th>Situação</th>
+            </tr>
+            <tr data-status="Reservada" data-date="2026-12-19">
+                <td>CAPIC</td>
+                <td>Almoço: arroz, feijão, salada e frango</td>
+                <td>19/12/2026</td>
+                <td>12:00</td>
+                <td>13:10</td>
+                <td>Reservada</td>
+            </tr>
+            <tr data-status="Utilizada" data-date="2026-12-18">
+                <td>CAPIC</td>
+                <td>Almoço: arroz, feijão e carne</td>
+                <td>18/12/2026</td>
+                <td>12:00</td>
+                <td>13:10</td>
+                <td>Utilizada</td>
+            </tr>
+            <tr data-status="Cancelada" data-date="2026-12-17">
+                <td>CAPIC</td>
+                <td>Almoço: macarrão e salada</td>
+                <td>17/12/2026</td>
+                <td>12:00</td>
+                <td>13:10</td>
+                <td>Cancelada</td>
+            </tr>
+        </table>
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    SUAP - Sistema Unificado de Administração Pública<br>
+    Réplica desenvolvida para fins educacionais.
+</footer>
+
+</main>
+
+<script>
+function abrir(pagina, botao) {
+    document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active');
+    });
+
+    document.getElementById(pagina).classList.add('active');
+
+    document.querySelectorAll('nav button').forEach(b => {
+        b.classList.remove('active');
+    });
+
+    if (botao) botao.classList.add('active');
+    window.scrollTo(0, 0);
+}
+
+function filtrarReq() {
+    const filtro = document.getElementById('filtroReq').value;
+    const linhas = document.querySelectorAll('#tabelaReq tr');
+
+    linhas.forEach((linha, i) => {
+        if (i === 0) return;
+        const situacao = linha.cells[2].textContent.trim();
+        linha.style.display =
+            filtro === 'todos' || situacao === filtro ? '' : 'none';
+    });
+}
+
+function filtrarReservas() {
+    const status = document.getElementById('situacao').value;
+    const inicio = document.getElementById('dataInicio').value;
+    const fim = document.getElementById('dataFim').value;
+
+    document.querySelectorAll('#tabelaReservas tr').forEach((linha, i) => {
+        if (i === 0) return;
+
+        const data = linha.dataset.date;
+        const situacao = linha.dataset.status;
+
+        const correspondeStatus = status === 'Todas' || status === situacao;
+        const correspondeInicio = !inicio || data >= inicio;
+        const correspondeFim = !fim || data <= fim;
+
+        linha.style.display =
+            correspondeStatus && correspondeInicio && correspondeFim
+            ? '' : 'none';
+    });
+}
+
+function montarCalendario() {
+    const calendario = document.getElementById('cal');
+    const dias = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+
+    dias.forEach(dia => {
+        const celula = document.createElement('div');
+        celula.className = 'day';
+        celula.textContent = dia;
+        calendario.appendChild(celula);
+    });
+
+    const primeiroDia = new Date(2026, 11, 1).getDay();
+    const totalDias = new Date(2027, 0, 0).getDate();
+
+    for (let i = 0; i < primeiroDia; i++) {
+        calendario.appendChild(document.createElement('div'));
+    }
+
+    for (let dia = 1; dia <= totalDias; dia++) {
+        const celula = document.createElement('div');
+        celula.textContent = dia;
+
+        if ([19, 22, 24].includes(dia)) {
+            celula.className = 'event';
+        }
+
+        calendario.appendChild(celula);
+    }
+}
+
+montarCalendario();
+</script>
+
+</body>
+</html>
